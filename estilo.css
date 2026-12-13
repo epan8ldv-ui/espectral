@@ -55,3 +55,4 @@ section{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;overscroll-
 .simple #firma{font-family:Mano,cursive;font-size:16px;margin-top:14px}
 .simple #foto{max-width:60%;max-height:44vh}
 @media (prefers-reduced-motion:reduce){#rendija,section{animation:none}}
+
