@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Espectral</title>
+<meta name="description" content="Espectral. Pensar desde el circuito, el todavía-no del pasado.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#09090b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<link rel="icon" href="img/icono.png">
+<link rel="apple-touch-icon" href="img/icono.png">
+<link rel="preload" href="img/ojo.webp" as="image">
+<link rel="preload" href="fuentes/bebas.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<h1 class="oculto">Espectral. Pensar desde el circuito, el todavía-no del pasado</h1>
+<div id="rendija" aria-hidden="true"></div>
+<canvas id="escena" aria-hidden="true"></canvas>
+<div id="ojo-simple" aria-hidden="true"></div>
+<main id="espectro" aria-live="polite">
+  <img id="foto" alt="" hidden>
+  <blockquote id="texto"></blockquote>
+  <p id="titulo"></p>
+  <p id="firma"></p>
+</main>
+<button id="sonido" type="button" aria-pressed="true" aria-label="Sonido">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
+<button id="seguir" type="button" hidden>Que te siga la mirada</button>
+<nav>
+  <button id="abrir-voces" type="button" aria-haspopup="dialog">Voces <span id="cuenta"></span></button>
+  <button id="abrir" type="button" aria-haspopup="dialog">El libro</button>
+</nav>
+<section id="voces" role="dialog" aria-modal="true" aria-label="Voces" hidden>
+  <button class="cerrar" type="button" aria-label="Volver">Volver</button>
+  <div id="muro"></div>
+</section>
+<section id="cierre" role="dialog" aria-modal="true" aria-label="El libro" hidden>
+  <button class="cerrar" type="button">Volver</button>
+  <div class="hoja">
+    <img class="nombre" src="img/titulo.webp" alt="Espectral" width="560" height="345">
+    <p class="lema">Pensar desde el circuito, el todavía-no del pasado</p>
+    <div class="conseguir"><h2>Cómo conseguir el libro</h2><p></p><a></a></div>
+    <img class="logo" src="img/logo.webp" alt="Logo de la escuela" width="76" height="76">
+    <p class="escuela"></p>
+    <p class="lugar"></p>
+  </div>
+</section>
+<noscript><p style="color:#f7f0de;padding:40vh 24px 0;text-align:center">Espectral. Pensar desde el circuito, el todavía-no del pasado.</p></noscript>
+<script src="sonido.js" defer></script>
+<script src="escena.js" defer></script>
+<script src="espectral.js" defer></script>
+</body>
+</html>

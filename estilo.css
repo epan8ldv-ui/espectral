@@ -1,0 +1,57 @@
+@font-face{font-family:Bebas;src:url(fuentes/bebas.woff2) format("woff2");font-display:block}
+@font-face{font-family:Mano;src:url(fuentes/playwrite.woff2) format("woff2");font-display:block}
+:root{--negro:#09090b;--crema:#f7f0de;--rojo:#ed3821;--cian:#00c7d1;--pie:env(safe-area-inset-bottom,0px);--techo:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--negro);color:var(--crema);overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;font-family:Bebas,Impact,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none;-webkit-text-size-adjust:100%}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+#escena{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rendija{position:absolute;left:8%;right:8%;top:46%;height:2px;background:linear-gradient(90deg,transparent,var(--crema),transparent);animation:rendija .8s ease-in-out infinite alternate}
+@keyframes rendija{from{opacity:.25;transform:scaleX(.7)}to{opacity:.9;transform:none}}
+.abierto #rendija{display:none}
+/* con WebGL el texto se dibuja dentro de la escena; este queda para lectores de pantalla */
+#espectro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--cian);outline-offset:2px}
+#sonido{position:absolute;top:calc(6px + var(--techo));right:6px;width:48px;height:48px;padding:12px;filter:drop-shadow(0 0 4px #000)}
+#sonido svg{display:block;width:24px;height:24px}
+#sonido[aria-pressed=true] .off,#sonido[aria-pressed=false] .on{display:none}
+nav{position:absolute;left:0;right:0;bottom:var(--pie);display:flex;justify-content:space-between;padding:0 8px 4px}
+nav button{height:48px;padding:0 12px;font-size:19px;letter-spacing:.07em;text-shadow:0 0 6px #000,0 0 2px #000;white-space:nowrap}
+#cuenta{font-variant-numeric:tabular-nums}
+#seguir{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(62px + var(--pie));height:46px;padding:3px 16px 0;background:var(--crema);color:var(--negro);box-shadow:4px 4px 0 var(--rojo);font-size:19px;letter-spacing:.05em;white-space:nowrap}
+section{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;animation:entrar .3s ease-out}
+@keyframes entrar{from{opacity:0}}
+.cerrar{position:fixed;z-index:2;left:6px;top:calc(6px + var(--techo));height:48px;padding:3px 14px 0;font-size:19px;letter-spacing:.07em;text-shadow:0 0 6px #000,0 0 2px #000}
+#voces{background:rgba(9,9,11,.93)}
+#muro{max-width:860px;margin:0 auto;padding:calc(66px + var(--techo)) 16px calc(60px + var(--pie))}
+#muro h2{font-weight:400;font-size:19px;letter-spacing:.06em;display:inline-block;background:var(--c,var(--rojo));color:var(--t,var(--crema));padding:5px 10px 3px;margin:30px 0 8px}
+#muro h2:first-child{margin-top:0}
+#muro div{display:flex;flex-wrap:wrap;gap:0 14px}
+#muro button{font-size:34px;line-height:1;min-height:44px;padding:4px 0 0;color:transparent;-webkit-text-stroke:1px var(--crema);text-align:left}
+#muro button.visto{color:var(--crema);-webkit-text-stroke:0}
+#cierre{background:linear-gradient(180deg,rgba(9,9,11,0) 0,rgba(9,9,11,.2) 26%,rgba(9,9,11,.94) 52%,#09090b 100%)}
+.hoja{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:38vh 24px calc(24px + var(--pie));max-width:440px;margin:0 auto}
+.nombre{width:min(64vw,260px);height:auto;filter:drop-shadow(-3px 0 var(--rojo)) drop-shadow(3px 0 var(--cian))}
+.lema{font-size:22px;line-height:1.08;letter-spacing:.035em;max-width:15em;margin-top:14px;text-wrap:balance}
+.conseguir{margin-top:24px;width:100%}
+.conseguir h2{display:inline-block;font-weight:400;font-size:18px;letter-spacing:.05em;background:var(--rojo);box-shadow:4px 4px 0 var(--crema);padding:5px 12px 3px}
+.conseguir p{font-family:Mano,cursive;font-size:15px;line-height:1.8;margin-top:13px;white-space:pre-line}
+.conseguir a{display:inline-block;color:var(--crema);font-size:20px;letter-spacing:.05em;padding:10px}
+.conseguir a:empty{display:none}
+.logo{margin-top:22px}
+.escuela{font-size:17px;line-height:1.2;letter-spacing:.05em;margin-top:8px;max-width:18em;text-wrap:balance}
+.lugar{margin-top:4px;font-size:15px;letter-spacing:.08em;color:#c9c2b2}
+/* ---- alternativa sin WebGL ---- */
+#ojo-simple{display:none}
+.simple #escena{display:none}
+.simple #ojo-simple{display:block;position:absolute;left:50%;top:40%;width:max(120vw,70vh);aspect-ratio:960/916;background:url(img/ojo.webp) center/cover;transform:translate(calc(-50% + var(--mx,0px)),calc(-50% + var(--my,0px))) scale(var(--z,1));transition:transform .5s,opacity .5s;-webkit-mask-image:radial-gradient(ellipse 50% 44% at 50% 46%,#000 50%,transparent 100%);mask-image:radial-gradient(ellipse 50% 44% at 50% 46%,#000 50%,transparent 100%)}
+.simple.leyendo #ojo-simple{opacity:.28}
+.simple #espectro{width:auto;height:auto;clip-path:none;left:20px;right:20px;top:60px;bottom:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s}
+.simple.leyendo #espectro{opacity:1}
+.simple #texto{font-size:clamp(28px,9.4vw,58px);line-height:1;max-width:14em;text-wrap:balance;white-space:pre-line}
+.simple #titulo{background:var(--rojo);box-shadow:4px 4px 0 var(--crema);padding:6px 12px 4px;font-size:18px;letter-spacing:.04em;margin-top:20px}
+.simple #firma{font-family:Mano,cursive;font-size:16px;margin-top:14px}
+.simple #foto{max-width:60%;max-height:44vh}
+@media (prefers-reduced-motion:reduce){#rendija,section{animation:none}}
